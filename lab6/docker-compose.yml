@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8004:8000"
+    environment:
+      - DATABASE_PATH=/data/lab6.db
+      - SECRET_KEY=change-me-in-production
+    volumes:
+      - lab6_data:/data
+    restart: unless-stopped
+
+volumes:
+  lab6_data:
