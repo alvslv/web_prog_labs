@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8003:8000"
+    environment:
+      - DATABASE_PATH=/data/lab4.db
+    volumes:
+      - lab4_data:/data
+    restart: unless-stopped
+
+volumes:
+  lab4_data:
