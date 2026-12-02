@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    environment:
+      - DATABASE_PATH=/data/lab8.db
+      - SECRET_KEY=super-secret-key-for-lab8
+      - CORS_ORIGINS=http://localhost:8080
+    volumes:
+      - lab8_data:/data
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/static:/usr/share/nginx/html:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  lab8_data:
